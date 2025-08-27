@@ -42,7 +42,9 @@ export const TopTracks = () => {
       <h2 className='mt-16 text-xl font-bold md:text-2xl'>Top Tracks</h2>
       <ul className='mt-8 grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2'>
         {isLoading && fakeData.map((track) => <Track key={track.index} {...track} />)}
-        {topTracks?.data.slice(0, 10).map((track) => <Track key={track.name} {...track} />)}
+        {topTracks?.data.slice(0, 10).map((track) => (
+          <Track key={track.name} {...track} />
+        ))}
       </ul>
     </>
   )

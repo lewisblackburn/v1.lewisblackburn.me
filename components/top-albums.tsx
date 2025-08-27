@@ -36,7 +36,9 @@ export const TopAlbums = () => {
       <h2 className='mt-16 text-xl font-bold md:text-2xl'>Top Albums</h2>
       <ul className='mt-8 grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2'>
         {isLoading && fakeData.map((album) => <Album key={album.index} {...album} />)}
-        {topAlbums?.data.slice(0, 10).map((album) => <Album key={album.name} {...album} />)}
+        {topAlbums?.data.slice(0, 10).map((album) => (
+          <Album key={album.name} {...album} />
+        ))}
       </ul>
     </>
   )

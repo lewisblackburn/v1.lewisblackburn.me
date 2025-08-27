@@ -223,39 +223,30 @@ export async function generateFilmRecommendations(updatedOrCreatedFilmFromDate: 
 ```
 
 1. **Retrieve existing films**:
-
    - Fetch all films from the database along with selected fields like title, genres, cast, and timestamps.
 
 2. **Filter for updated/new films**:
-
    - Filter the films that were either created or updated after the provided `updatedOrCreatedFilmFromDate`.
 
 3. **For each updated or new film**:
-
    - Loop over the filtered films.
 
 4. **Calculate similarity for the current film**:
-
    - For each updated/new film, compute its similarity with every other film in the database using `calculateFilmSimilarity`.
 
 5. **Exclude the current film**:
-
    - Remove the current film from its own recommendations and sort other films by similarity.
 
 6. **Select the top 5 similar films**:
-
    - Select the top 5 films with the highest similarity scores.
 
 7. **Update the film's recommendations**:
-
    - Clear the existing recommendations for the current film and store the new top 5 recommendations along with their similarity scores in the database.
 
 8. **For each recommended film**:
-
    - Loop over the top 5 recommended films of the current film.
 
 9. **Recompute recommendations for each recommended film**:
-
    - For each recommended film, recompute the similarity between it and all other films (excluding itself).
 
 10. **Update the recommended film's recommendations**:
